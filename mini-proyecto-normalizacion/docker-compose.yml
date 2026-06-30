@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: pg_normalizacion_ventas
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: sena
+      POSTGRES_PASSWORD: sena123
+      POSTGRES_DB: ventas_normalizacion
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+      # Ejecutar automáticamente TODOS los SQL
+      - ./:/docker-entrypoint-initdb.d
+
+  pgadmin:
+    image: dpage/pgadmin4
+
+    container_name: pgadmin_normalizacion_ventas
+
+    restart: unless-stopped
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: sena@sena.com
+      PGADMIN_DEFAULT_PASSWORD: sena123
+
+    ports:
+      - "6060:80"
+
+    depends_on:
+      - postgres
+
+volumes:
+  pg_data:
